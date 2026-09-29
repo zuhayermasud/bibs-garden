@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 import localFont from 'next/font/local'
 
+import { SiteBreadcrumb } from '@/components/site-breadcrumb'
+import { breadcrumbLabels } from '@/lib/garden'
 import { pageMetadata } from '@/lib/metadata'
 import { AUTHOR, SITE_NAME, SITE_URL } from '@/lib/site'
 import './globals.css'
@@ -72,7 +74,10 @@ export default function RootLayout({
             Next runtime loads, which is after first paint */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <SiteBreadcrumb labels={breadcrumbLabels()} />
+        {children}
+      </body>
     </html>
   )
 }

@@ -46,6 +46,15 @@ export const getNote = (section: Section, slug: string) => {
 
 export const getSlugs = (section: Section) => getNotes(section).map((n) => n.slug)
 
+/** Display names for the site breadcrumb: each section and note path mapped to its title. */
+export const breadcrumbLabels = () =>
+  Object.fromEntries(
+    Object.values(sections).flatMap((section) => [
+      [section.href, section.title],
+      ...getNotes(section).map((note) => [`${section.href}/${note.slug}`, note.title]),
+    ]),
+  )
+
 const safeDecodeURIComponent = (value: string) => {
   try {
     return decodeURIComponent(value)

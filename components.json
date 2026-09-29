@@ -33,6 +33,7 @@
       "headers": {
         "x-api-key": "${TAILARK_API_KEY}"
       }
-    }
+    },
+    "@reui": "https://reui.io/r/{style}/{name}.json"
   }
 }
