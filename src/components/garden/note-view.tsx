@@ -61,7 +61,7 @@ export const NoteView = ({ section, slug }: { section: Section; slug: string }) 
 
   return (
     <>
-      <main className="relative min-h-screen w-full bg-[#F9F7EF] text-black">
+      <main className="relative min-h-screen w-full bg-background text-foreground">
         {/* Stays within the note, clear of the footer; hidden on small screens, where it would sit on top of the text */}
         <ContainedScrollProgress className="z-40 hidden md:flex" />
         <header className="px-6 pt-10 md:px-10">
@@ -69,16 +69,14 @@ export const NoteView = ({ section, slug }: { section: Section; slug: string }) 
         </header>
 
         <article className="mt-24 flex flex-col items-center pb-32 md:mt-32">
-          <p className="font-roman md:text-md px-6 text-center text-sm uppercase tracking-widest">
-            {section.noun}
-          </p>
+          <p className="type-caption px-6 text-center">{section.noun}</p>
 
-          <h1 className="font-custom mt-10 w-full text-balance border-y border-black/15 px-6 py-[0.12em] text-center text-5xl uppercase leading-[0.9] [text-box:trim-both_cap_alphabetic] md:text-7xl lg:text-8xl">
+          <h1 className="type-h1 mt-10 w-full text-balance border-y border-border px-6 py-[0.12em] text-center [text-box:trim-both_cap_alphabetic]">
             {note.title}
           </h1>
 
           {note.description && (
-            <p className="mt-10 max-w-xl px-6 text-center text-lg leading-relaxed text-black/70 first-letter:uppercase">
+            <p className="type-body mt-10 max-w-xl px-6 text-center text-subtle first-letter:uppercase">
               {note.description}
             </p>
           )}
@@ -89,7 +87,7 @@ export const NoteView = ({ section, slug }: { section: Section; slug: string }) 
                 <li key={tag}>
                   <Link
                     href={`${section.href}?tag=${encodeURIComponent(tag)}`}
-                    className="font-roman block rounded-full border border-black/20 px-3 py-1 text-xs uppercase tracking-widest transition-colors hover:border-black hover:bg-black hover:text-[#F9F7EF]"
+                    className="type-label block rounded-full border border-border px-3 py-1 transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground"
                   >
                     {tagLabel(tag)}
                   </Link>
@@ -98,30 +96,26 @@ export const NoteView = ({ section, slug }: { section: Section; slug: string }) 
             </ul>
           )}
 
-          <dl className="mt-16 flex w-full max-w-2xl flex-wrap border-t border-black/15">
+          <dl className="mt-16 flex w-full max-w-2xl flex-wrap border-t border-border">
             {meta.map(({ label, value }) => (
               <div
                 key={label}
-                className="flex-1 basis-32 border-b border-black/15 px-6 py-4 text-center"
+                className="flex-1 basis-32 border-b border-border px-6 py-4 text-center"
               >
-                <dt className="font-roman text-[0.65rem] uppercase tracking-widest text-black/50">
-                  {label}
-                </dt>
-                <dd className="mt-1 text-sm">{value}</dd>
+                <dt className="type-micro text-muted-foreground">{label}</dt>
+                <dd className="type-small mt-1">{value}</dd>
               </div>
             ))}
             {note.source && (
-              <div className="basis-full border-b border-black/15 px-6 py-4 text-center">
-                <dt className="font-roman text-[0.65rem] uppercase tracking-widest text-black/50">
-                  source
-                </dt>
-                <dd className="mt-1 truncate text-sm">
+              <div className="basis-full border-b border-border px-6 py-4 text-center">
+                <dt className="type-micro text-muted-foreground">source</dt>
+                <dd className="type-small mt-1 truncate">
                   {isUrl(note.source) ? (
                     <a
                       href={note.source}
                       target="_blank"
                       rel="noreferrer"
-                      className="underline decoration-black/30 underline-offset-4 hover:decoration-black"
+                      className="underline decoration-primary/50 underline-offset-4 hover:decoration-primary"
                     >
                       {sourceHost(note.source)}
                     </a>
@@ -140,7 +134,7 @@ export const NoteView = ({ section, slug }: { section: Section; slug: string }) 
               dangerouslySetInnerHTML={{ __html: note.content }}
             />
           ) : (
-            <p className="font-roman mt-16 text-sm uppercase tracking-widest text-black/50">
+            <p className="type-caption mt-16 text-muted-foreground">
               just a seedling, nothing written yet
             </p>
           )}

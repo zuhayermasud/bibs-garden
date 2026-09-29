@@ -64,9 +64,7 @@ const NoteIndexView = ({
   return (
     <div className="w-full">
       <div className="flex flex-col gap-4 px-6 py-8 md:flex-row md:items-baseline md:gap-8 md:px-10">
-        <p className="font-roman shrink-0 text-xs uppercase tracking-widest text-black/50">
-          filter by topic
-        </p>
+        <p className="type-label shrink-0 text-muted-foreground">filter by topic</p>
         <ul className="flex flex-wrap gap-2">
           {tags.map(([tag, count]) => {
             const active = selected.includes(tag)
@@ -77,10 +75,10 @@ const NoteIndexView = ({
                   aria-pressed={active}
                   onClick={() => toggle(tag)}
                   className={cn(
-                    'font-roman cursor-pointer rounded-full border px-3 py-1 text-xs uppercase tracking-widest transition-colors',
+                    'type-label cursor-pointer rounded-full border px-3 py-1 transition-colors',
                     active
-                      ? 'border-black bg-black text-[#F9F7EF]'
-                      : 'border-black/20 hover:border-black',
+                      ? 'border-primary bg-primary text-primary-foreground'
+                      : 'border-border hover:border-primary',
                   )}
                 >
                   {tagLabel(tag)} <span className="opacity-50">{count}</span>
@@ -93,7 +91,7 @@ const NoteIndexView = ({
               <button
                 type="button"
                 onClick={() => setSelected([])}
-                className="font-roman cursor-pointer px-3 py-1 text-xs uppercase tracking-widest underline underline-offset-4"
+                className="type-label cursor-pointer px-3 py-1 underline underline-offset-4"
               >
                 clear
               </button>
@@ -102,39 +100,36 @@ const NoteIndexView = ({
         </ul>
       </div>
 
-      <ol className="border-b border-black/15">
+      <ol className="border-b border-border">
         {visible.map((note, i) => (
-          <li key={note.slug} className="border-t border-black/15">
+          <li key={note.slug} className="border-t border-border">
             <Link
               href={`${basePath}/${note.slug}`}
-              className="group grid grid-cols-[2.5rem_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 px-6 py-6 transition-colors duration-300 hover:bg-black hover:text-[#F9F7EF] md:grid-cols-[4rem_minmax(0,1.2fr)_minmax(0,1fr)_auto] md:gap-x-8 md:px-10"
+              className="group grid grid-cols-[2.5rem_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 px-6 py-6 transition-colors duration-300 hover:bg-foreground hover:text-background md:grid-cols-[4rem_minmax(0,1.2fr)_minmax(0,1fr)_auto] md:gap-x-8 md:px-10"
             >
-              <span className="font-roman text-xs tracking-widest opacity-50">
-                {String(i + 1).padStart(2, '0')}
-              </span>
-              <h2 className="font-custom text-balance break-words text-3xl uppercase leading-[0.9] md:text-5xl">
-                {note.title}
-              </h2>
+              {/* Opacity rather than muted tokens, so the secondary text follows the row's inverted hover colors */}
+              <span className="type-label opacity-50">{String(i + 1).padStart(2, '0')}</span>
+              <h2 className="type-h3 text-balance break-words">{note.title}</h2>
               <div className="col-start-2 row-start-2 flex min-w-0 flex-col gap-2 md:col-start-3 md:row-start-1">
                 {note.description && (
-                  <p className="line-clamp-2 text-sm leading-snug wrap-anywhere opacity-70 first-letter:uppercase">
+                  <p className="type-small line-clamp-2 wrap-anywhere opacity-70 first-letter:uppercase">
                     {note.description}
                   </p>
                 )}
-                <p className="font-roman text-[0.65rem] uppercase tracking-widest wrap-anywhere opacity-50">
+                <p className="type-micro wrap-anywhere opacity-50">
                   {[note.source, note.tended, ...note.tags.map(tagLabel)]
                     .filter(Boolean)
                     .join(' · ')}
                 </p>
               </div>
-              <span className="col-start-3 row-span-2 row-start-1 flex size-8 items-center justify-center rounded-full bg-black p-2 text-[#F9F7EF] -rotate-90 transition duration-300 group-hover:-rotate-135 group-hover:bg-[#F9F7EF] group-hover:text-black md:col-start-4 md:row-span-1">
+              <span className="col-start-3 row-span-2 row-start-1 flex size-8 items-center justify-center rounded-full bg-primary p-2 text-primary-foreground -rotate-90 transition duration-300 group-hover:-rotate-135 md:col-start-4 md:row-span-1">
                 <ArrowWeired />
               </span>
             </Link>
           </li>
         ))}
         {visible.length === 0 && (
-          <li className="font-roman border-t border-black/15 px-6 py-16 text-center text-sm uppercase tracking-widest opacity-50 md:px-10">
+          <li className="type-caption border-t border-border px-6 py-16 text-center text-muted-foreground md:px-10">
             nothing growing here yet
           </li>
         )}

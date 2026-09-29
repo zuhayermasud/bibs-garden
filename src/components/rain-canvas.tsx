@@ -6,6 +6,7 @@ interface RainCanvasProps {
   className?: string
   /** Characters from faintest to strongest */
   chars?: string
+  /** Any canvas color; defaults to the element's CSS `color`, so a `text-*` class sets it */
   color?: string
   /** Character cell height in CSS px */
   cellSize?: number
@@ -28,7 +29,7 @@ type Ripple = { x: number; y: number; age: number }
 const RainCanvas = ({
   className,
   chars = ' .:-=+*#%@',
-  color = '#000',
+  color,
   cellSize = 11,
   dropRate = 1.5,
   pointerCooldown = 500,
@@ -75,7 +76,7 @@ const RainCanvas = ({
       field = new Float32Array(cols * rows)
       ctx.font = `${cellSize}px ui-monospace, "Geist Mono", monospace`
       ctx.textBaseline = 'top'
-      ctx.fillStyle = color
+      ctx.fillStyle = color ?? getComputedStyle(canvas).color
     }
 
     const render = () => {
@@ -168,6 +169,11 @@ const RainCanvas = ({
       resize()
       if (reducedMotion.matches) paintStill()
     })
+    // A theme switch changes the inherited text color; repaint the still frame, the loop picks it up
+    const themeObserver = new MutationObserver(() => {
+      ctx.fillStyle = color ?? getComputedStyle(canvas).color
+      if (!frame) render()
+    })
     const visibilityObserver = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting
       if (visible) start()
@@ -176,6 +182,7 @@ const RainCanvas = ({
 
     resize()
     resizeObserver.observe(canvas)
+    themeObserver.observe(document.documentElement, { attributeFilter: ['class'] })
     visibilityObserver.observe(canvas)
     reducedMotion.addEventListener('change', sync)
     canvas.addEventListener('pointermove', onPointerMove)
@@ -185,6 +192,7 @@ const RainCanvas = ({
     return () => {
       stop()
       resizeObserver.disconnect()
+      themeObserver.disconnect()
       visibilityObserver.disconnect()
       reducedMotion.removeEventListener('change', sync)
       canvas.removeEventListener('pointermove', onPointerMove)

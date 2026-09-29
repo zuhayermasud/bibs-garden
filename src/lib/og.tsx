@@ -8,7 +8,9 @@ import { SITE_NAME } from '@/lib/site'
 export const ogSize = { width: 1200, height: 630 }
 export const ogContentType = 'image/png'
 
-const CREAM = '#F9F7EF'
+// Gruvbox Light's background and foreground (src/app/globals.css); images can't read CSS variables
+const BACKGROUND = '#fbf1c7'
+const FOREGROUND = '#3c3836'
 
 // Satori reads WOFF but not WOFF2; process.cwd() is the project root at build time
 const headingFont = () => readFile(join(process.cwd(), 'src/app/fonts/skiper-custom.woff'))
@@ -22,8 +24,8 @@ const frame = {
   width: '100%',
   height: '100%',
   display: 'flex',
-  background: CREAM,
-  color: 'black',
+  background: BACKGROUND,
+  color: FOREGROUND,
   fontFamily: 'Skiper Custom',
   textTransform: 'uppercase',
 } as const

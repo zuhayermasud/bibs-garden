@@ -28,20 +28,18 @@ const SectionIndex = ({ section }: { section: Section }) => {
 
   return (
     <>
-      <main className="min-h-screen w-full bg-[#F9F7EF] text-black">
+      <main className="min-h-screen w-full bg-background text-foreground">
         <header className="px-6 pt-10 md:px-10">
           <BackLink href="/" label="home" />
         </header>
 
         <section className="mt-24 flex flex-col items-center md:mt-32">
-          <p className="font-roman md:text-md text-sm uppercase tracking-widest">zuhayer’s</p>
-          <h1 className="font-custom mt-10 h-[0.71em] w-full border-y border-black/15 text-center text-6xl uppercase leading-[0.9] md:text-9xl lg:text-[10rem]">
+          <p className="type-caption">zuhayer’s</p>
+          <h1 className="type-display mt-10 h-[0.71em] w-full border-y border-border text-center">
             {section.title}
           </h1>
-          <p className="mt-10 max-w-md px-6 text-center text-base leading-relaxed text-black/70">
-            {section.intro}
-          </p>
-          <p className="font-roman mt-6 text-xs uppercase tracking-widest text-black/50">
+          <p className="type-body mt-10 max-w-md px-6 text-center text-subtle">{section.intro}</p>
+          <p className="type-label mt-6 text-muted-foreground">
             {notes.length} {section.count}
           </p>
         </section>

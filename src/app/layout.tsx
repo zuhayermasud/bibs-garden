@@ -21,10 +21,21 @@ const skiperCustom = localFont({
   variable: '--font-skiper-custom',
 })
 
-const skiperRoman = localFont({
-  src: './fonts/roman.woff',
-  variable: '--font-skiper-roman',
-})
+/**
+ * Runs before paint so the page never flashes the wrong theme. A saved choice (localStorage.theme,
+ * 'light' or 'dark') wins; otherwise it follows the system setting, including live changes.
+ */
+const themeScript = `(() => {
+  const root = document.documentElement
+  const system = window.matchMedia('(prefers-color-scheme: dark)')
+  const apply = () => {
+    let saved = null
+    try { saved = localStorage.theme } catch {}
+    root.classList.toggle('dark', saved ? saved === 'dark' : system.matches)
+  }
+  apply()
+  system.addEventListener('change', apply)
+})()`
 
 export const metadata: Metadata = {
   ...pageMetadata({ path: '/' }),
@@ -38,7 +49,8 @@ export const metadata: Metadata = {
   creator: AUTHOR,
 }
 
-// Let the page run under Safari's floating toolbar; the footer pads itself by the safe-area inset
+// Let the page run under Safari's floating toolbar; the footer pads itself by the safe-area inset.
+// color-scheme comes from globals.css, where it follows the active theme.
 export const viewport: Viewport = {
   viewportFit: 'cover',
 }
@@ -49,10 +61,17 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
+    // The theme script adds `dark` to <html> before hydration
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${skiperCustom.variable} ${skiperRoman.variable} h-full antialiased`}
+      suppressHydrationWarning
+      className={`${geistSans.variable} ${geistMono.variable} ${skiperCustom.variable} h-full antialiased`}
     >
+      <head>
+        {/* A plain blocking script: next/script's beforeInteractive queues inline code until the
+            Next runtime loads, which is after first paint */}
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   )
