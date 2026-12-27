@@ -29,7 +29,7 @@ const SiteBreadcrumb = ({ labels }: { labels: Record<string, string> }) => {
   // Non-Latin slugs arrive percent-encoded, while `labels` is keyed by the raw slug
   const segments = safeDecode(usePathname()).split('/').filter(Boolean)
   const crumbs = [
-    { href: '/', label: 'home' },
+    { href: '/', label: 'about' },
     ...segments.map((segment, i) => {
       const href = `/${segments.slice(0, i + 1).join('/')}`
       return { href, label: labels[href] ?? segment }

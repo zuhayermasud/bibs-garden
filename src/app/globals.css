@@ -207,7 +207,7 @@
  *   h2       section headings
  *   h3       list and card titles
  *   h4       minor headings inside notes
- *   lede     the large statement paragraph (about me)
+ *   lede     large statements in mono (the about page)
  *   body     running text, descriptions
  *   small    secondary text in lists and cards
  *   caption  eyebrows above titles, short asides
@@ -235,7 +235,7 @@
 }
 
 @utility type-lede {
-  @apply font-sans text-2xl leading-[1.2] font-light md:text-4xl lg:text-[2.86vw];
+  @apply font-mono text-xl leading-[1.33] font-light md:text-3xl lg:text-[2.86vw];
 }
 
 @utility type-body {
