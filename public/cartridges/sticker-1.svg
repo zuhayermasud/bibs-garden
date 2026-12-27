@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 200 200">
+  <!-- Placeholder sticker. Keep it square with a transparent background. -->
+  <g fill="#fbf1c7" stroke="#7c6f64" stroke-width="4"><circle cx="100" cy="100" r="92"/></g>
+  <text x="100" y="110" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="32" fill="#7c6f64">sticker</text>
+</svg>
