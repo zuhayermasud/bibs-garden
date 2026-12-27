@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1208" height="1254" viewBox="0 0 1208 1254">
+  <!-- Placeholder. Draw over the full 1208 x 1254. The bottom 60% hides inside the console, and the
+       strip right of x=1154 below y=196 is cut away by the cartridge's tab. -->
+  <rect width="1208" height="1254" fill="#af3a03"/>
+  <text x="70" y="160" font-family="ui-monospace, Menlo, monospace" font-size="130" fill="#fbf1c7">work</text>
+  <g fill="none" stroke="#fbf1c7" stroke-width="5" opacity=".6">
+    <rect x="70" y="250" width="1014" height="934"/>
+    <path d="M70 250 1084 1184M1084 250 70 1184"/>
+  </g>
+</svg>
